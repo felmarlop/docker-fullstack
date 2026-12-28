@@ -334,6 +334,8 @@ The agent uses **tool calling (function calling)** to dynamically query, inspect
 It includes:
 
 - **Tool Calling Architecture:** The agent executes server-side Python methods to safely query database models based on user prompts.
+- **Tool Registry:** Tool definitions and their corresponding Python handlers are separated into a registry and handler mapping, keeping the agent's available tools organized and extensible.
+- **Efficient Database Queries:** User subscription filters use Django's `Exists` and `OuterRef` expressions to check related subscriptions through correlated subqueries, avoiding duplicate user rows and the need for `distinct()`.
 - **Persistent Conversation:** Every conversation turn (user inputs and agent replies) is saved to the PostgreSQL `Message` table.
 - **Configurable System Instructions:** Agent name, system prompt rules, and temperature parameters are applied dynamically across chat sessions.
 

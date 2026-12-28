@@ -13,6 +13,12 @@ class AgentClientError(APIException):
     default_code = "agent_client_error"
 
 
+class AgentToolError(APIException):
+    status_code = 502
+    default_detail = "The AI agent requested an unknown tool or wrong arguments."
+    default_code = "agent_tool_error"
+
+
 class AgentServerError(APIException):
     status_code = 503
     default_detail = "The AI agent is temporarily unavailable."

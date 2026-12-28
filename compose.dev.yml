@@ -82,6 +82,8 @@ services:
     image: ${COMPOSE_PROJECT_NAME}-backend:dev
     container_name: ${COMPOSE_PROJECT_NAME}-worker
 
+    user: celery
+
     restart: unless-stopped
 
     # Inject environment variables
@@ -114,6 +116,8 @@ services:
   celery-beat:
     image: ${COMPOSE_PROJECT_NAME}-backend:dev
     container_name: ${COMPOSE_PROJECT_NAME}-beat
+
+    user: celery
 
     restart: unless-stopped
 

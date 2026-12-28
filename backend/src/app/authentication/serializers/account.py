@@ -127,7 +127,7 @@ class ChangeEmailSerializer(serializers.Serializer):
         user = self.context["request"].user
         email = self.validated_data["email"]  # type: ignore
 
-        if user.pending_email and user.email.lower() == email.lower():
+        if email and user.pending_email and user.email.lower() == email.lower():  # type: ignore
             user.pending_email = None
             user.save(update_fields=["pending_email"])
             return user
@@ -260,7 +260,7 @@ class LogoutSerializer(serializers.Serializer):
         refresh = self.validated_data["refresh"]  # type: ignore
 
         try:
-            RefreshToken(refresh).blacklist()
+            RefreshToken(refresh).blacklist()  # type: ignore
         except TokenError as exc:
             raise serializers.ValidationError(
                 {
@@ -298,7 +298,7 @@ class DeleteAccountSerializer(serializers.Serializer):
         refresh = self.validated_data["refresh"]  # type: ignore
 
         try:
-            RefreshToken(refresh).blacklist()
+            RefreshToken(refresh).blacklist()  # type: ignore
         except TokenError as exc:
             raise serializers.ValidationError(
                 {

@@ -1,5 +1,14 @@
 # Python 3.13 slim as the base image.
+# Most common option, only needed requirements and excellent compatibility.
 FROM python:3.13-slim
+
+# Create non-root user for Celery
+RUN groupadd --system celery \
+    && useradd --system \
+    --gid celery \
+    --no-create-home \
+    --shell /usr/sbin/nologin \
+    celery
 
 # Python best practices
 ENV PYTHONDONTWRITEBYTECODE=1
