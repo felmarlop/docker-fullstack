@@ -211,7 +211,7 @@ backend-ci-type-check:
 	$(BACKEND_CI) pyright
 
 backend-ci-test:
-	$(BACKEND_CI) pytest
+	$(BACKEND_CI) pytest -m "not genai"
 
 # -----------------------------------------------------------------------------
 # Production commands

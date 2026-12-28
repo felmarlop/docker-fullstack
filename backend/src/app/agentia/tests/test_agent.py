@@ -4,6 +4,7 @@ from rest_framework import status
 from rest_framework.test import APIClient
 
 
+@pytest.mark.genai
 @pytest.mark.django_db
 def test_prompt_success(authenticated_api_client: APIClient) -> None:
     prompt = "hello! reply only with `Hello from Gemini!`"
@@ -24,6 +25,7 @@ def test_prompt_success(authenticated_api_client: APIClient) -> None:
     assert response.data["answer"]["content"] == "Hello from Gemini!"
 
 
+@pytest.mark.genai
 @pytest.mark.django_db
 def test_prompt_unauthorized(public_api_client: APIClient) -> None:
     response = public_api_client.post(

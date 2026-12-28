@@ -8,6 +8,7 @@ from app.agentia.models.choices import MessageRole
 from app.authentication.models import User
 
 
+@pytest.mark.genai
 @pytest.mark.django_db
 def test_conversation_and_messages(
     authenticated_api_client: APIClient, user: User
@@ -56,6 +57,7 @@ def test_conversation_and_messages(
     assert ai_message_qs.last().content == "Great job!"
 
 
+@pytest.mark.genai
 @pytest.mark.django_db
 def test_delete_conversation(authenticated_api_client: APIClient, user: User) -> None:
     prompt_1 = "reply only with `Great job!`"

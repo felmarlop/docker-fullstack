@@ -120,6 +120,7 @@ def test_get_users_by_subscription_status_invalid_status() -> None:
         get_users_by_subscription_status("invalid")
 
 
+@pytest.mark.genai
 @pytest.mark.django_db
 def test_agent_uses_subscription_stats_tool(
     authenticated_api_client: APIClient,
@@ -142,6 +143,7 @@ def test_agent_uses_subscription_stats_tool(
     assert response.data["answer"]["content"] == "ACTIVE_SUBSCRIPTIONS=1"
 
 
+@pytest.mark.genai
 @pytest.mark.django_db
 def test_agent_uses_users_by_subscription_status_tool(
     authenticated_api_client: APIClient,
