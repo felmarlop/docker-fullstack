@@ -37,7 +37,7 @@ class AgentIaRequestSerializer(serializers.Serializer):
             f"{user.username} sent a prompt to AgentIA: {prompt[:PROMPT_SPLITS]} ...",
         )
 
-        answer = AgentApi.send_message(prompt)
+        answer = AgentApi.send_message(user, prompt)
         answer_msg = self._create_message(user, answer, MessageRole.ASSISTANT)
 
         return answer_msg, prompt_msg
@@ -46,3 +46,4 @@ class AgentIaRequestSerializer(serializers.Serializer):
 class AgentIaAnswerSerializer(serializers.Serializer):
     prompt = conversation.MessageSerializer()
     answer = conversation.MessageSerializer()
+    upgrade = serializers.BooleanField()

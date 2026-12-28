@@ -13,6 +13,7 @@ from app.agentia.api.exceptions import (
 )
 from app.agentia.api.registry import TOOLS
 from app.agentia.api.tools import TOOL_HANDLERS
+from app.authentication.models import User
 
 logger = logging.getLogger(__name__)
 current_date = datetime.now().strftime("%A, %B %d, %Y")
@@ -23,6 +24,7 @@ SYS_INSTRUCTION = (
     f"Today's date is {current_date}. "
     f"OUTPUT FORMAT: Keep all responses under 2-3 sentences. Return direct answers."
 )
+NO_SUBSCRIPTION_MSG = "Oops! You'll need an active subscription to use this feature."
 
 
 class AgentAPI:
@@ -63,13 +65,16 @@ class AgentAPI:
     def _initialize_chat(self) -> genai.chats.Chat:
         return self.client.chats.create(model=GEMINI_MODEL, config=self.config)
 
-    def send_message(self, prompt: str) -> str:
+    def send_message(self, user: User, prompt: str) -> str:
         try:
             response = self.chat.send_message(prompt)
             while response.function_calls:
                 function_responses = []
 
                 for function_call in response.function_calls:
+                    if not user.has_active_subscription():
+                        return NO_SUBSCRIPTION_MSG
+
                     logger.info(
                         f"Running the tool {function_call.name} "
                         f"(args: {function_call.args})..."

@@ -9,6 +9,8 @@ from django.utils import timezone
 from phonenumber_field.modelfields import PhoneNumberField
 
 from app.authentication import validators
+from app.subscription.models import Subscription
+from app.subscription.models.choices import SubscriptionStatus
 
 
 def avatar_upload_to(instance: User, filename: str) -> str:
@@ -47,3 +49,9 @@ class User(AbstractUser):
             validators.validate_avatar_size,
         ],
     )
+
+    def has_active_subscription(self) -> bool:
+        return Subscription.objects.filter(
+            stripe_customer__user_id=self.pk,
+            status=SubscriptionStatus.ACTIVE,
+        ).exists()
