@@ -14,7 +14,7 @@ TOOLS = [
                     "description": "Filter subscriptions by status.",
                     "enum": ["active", "pending", "canceled", "expired", "all"],
                 },
-                "user": {
+                "username": {
                     "type": "STRING",
                     "description": (
                         "Optional username or email to filter subscriptions "
@@ -48,7 +48,7 @@ TOOLS = [
                         "all",
                     ],
                 },
-                "user": {
+                "username": {
                     "type": "STRING",
                     "description": (
                         "Optional username or email to retrieve a specific user"

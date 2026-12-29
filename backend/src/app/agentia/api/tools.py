@@ -22,13 +22,13 @@ USER_SUBSCRIPTION_STATUS_MAP = {
 }
 
 
-def check_request_user(user: str) -> User | None:
-    return User.objects.filter(Q(username=user) | Q(email__iexact=user)).first()
+def retrieve_user(username: str) -> User | None:
+    return User.objects.filter(Q(username=username) | Q(email__iexact=username)).first()
 
 
 def get_subscription_stats(
     status: str = "all",
-    user: str | None = None,
+    username: str | None = None,
 ) -> dict[str, Any]:
     if status not in SUBSCRIPTION_STATUS_MAP:
         raise AgentToolError(
@@ -37,18 +37,21 @@ def get_subscription_stats(
 
     subscriptions = Subscription.objects.all()
 
+    total_subscriptions = subscriptions.count()
+    filtered_subscriptions = total_subscriptions
+    if status != "all":
+        filtered_subscriptions = subscriptions.filter(
+            status=SUBSCRIPTION_STATUS_MAP[status]
+        ).count()
+
     resp = {
         "status_filter": status,
-        "total_subscriptions": subscriptions.count(),
-        "filtered_subscriptions": (
-            subscriptions.filter(status=SUBSCRIPTION_STATUS_MAP[status]).count()
-            if status != "all"
-            else 0
-        ),
+        "total_subscriptions": total_subscriptions,
+        "filtered_subscriptions": filtered_subscriptions,
     }
 
-    if user:
-        target_user = check_request_user(user)
+    if username:
+        target_user = retrieve_user(username)
 
         if target_user is None:
             resp.update({"user_found": False})
@@ -71,7 +74,7 @@ def get_subscription_stats(
 
 def get_user_stats(
     subscription_status: str = "all",
-    user: str | None = None,
+    username: str | None = None,
 ) -> dict[str, Any]:
     if subscription_status not in USER_SUBSCRIPTION_STATUS_MAP:
         raise AgentToolError(
@@ -81,7 +84,7 @@ def get_user_stats(
     users = User.objects.all()
     subscriptions = Subscription.objects.filter(stripe_customer__user_id=OuterRef("pk"))
 
-    filtered_users = None
+    filtered_users = users
 
     if subscription_status == "no_active":
         filtered_users = users.filter(
@@ -103,11 +106,11 @@ def get_user_stats(
     resp = {
         "subscription_status_filter": subscription_status,
         "total_users": users.count(),
-        "filtered_users": filtered_users.count() if filtered_users is not None else 0,
+        "filtered_users": filtered_users.count(),
     }
 
-    if user:
-        target_user = check_request_user(user)
+    if username:
+        target_user = retrieve_user(username)
 
         if target_user is None:
             resp.update({"user_found": False})

@@ -18,11 +18,9 @@ from app.agentia.api.tools import TOOL_HANDLERS
 from app.authentication.models import User
 
 logger = logging.getLogger(__name__)
-current_date = datetime.now().strftime("%A, %B %d, %Y")
 
 SYS_INSTRUCTION = f"""
     - Your name is {settings.AI_AGENT_NAME}, an AI assistant.
-    - Today's date is {current_date}.
     - The current user information is provided with each request.
       Do not ask for their username or email if this information is already available.
 
@@ -116,13 +114,16 @@ class AgentAPI:
                     )
                 )
 
-            return self.chat.send_message(function_responses).text or ""
+            response = self.chat.send_message(function_responses)
         return response.text or ""
 
     def send_message(self, user: User, prompt: str) -> str:
         try:
-            current = f"Current user: username={user.username}, email={user.email}."
-            response = self.chat.send_message(f"{current}\nRequest: {prompt}")
+            context = f"""
+                Current user: username={user.username}, email={user.email}.
+                Today's date is: {datetime.now().strftime("%A, %B %d, %Y")}
+            """
+            response = self.chat.send_message(f"{context}\nRequest: {prompt}")
             text = self._handle_function_calls(user, response)
         except errors.ClientError as exc:
             raise AgentClientError from exc

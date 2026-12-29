@@ -118,7 +118,7 @@ def test_get_subscription_stats(user: User) -> None:
     assert response == {
         "status_filter": "all",
         "total_subscriptions": len(SubscriptionStatus.values),
-        "filtered_subscriptions": 0,
+        "filtered_subscriptions": len(SubscriptionStatus.values),
     }
 
     for subscription_status in SubscriptionStatus.values:
@@ -143,7 +143,7 @@ def test_get_subscription_stats_invalid_status() -> None:
 @pytest.mark.parametrize(
     ("subscription_status", "expected_filtered_count"),
     [
-        ("all", 0),
+        ("all", 1),
         ("no_active", 1),
         ("never_subscribed", 1),
     ],
@@ -284,7 +284,7 @@ def test_get_user_stats_for_existing_user(user: User) -> None:
 
     response = get_user_stats(
         subscription_status="active",
-        user=user.email,
+        username=user.email,
     )
 
     assert response["user_found"] is True
@@ -302,7 +302,7 @@ def test_get_user_stats_for_user_not_matching_filter(user: User) -> None:
 
     response = get_user_stats(
         subscription_status="active",
-        user=user.username,
+        username=user.username,
     )
 
     assert response["user_found"] is True
@@ -313,7 +313,7 @@ def test_get_user_stats_for_user_not_matching_filter(user: User) -> None:
 def test_get_user_stats_for_nonexistent_user() -> None:
     response = get_user_stats(
         subscription_status="active",
-        user="nonexistent@example.com",
+        username="nonexistent@example.com",
     )
 
     assert response["user_found"] is False
