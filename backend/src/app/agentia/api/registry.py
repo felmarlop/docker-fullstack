@@ -3,7 +3,8 @@ TOOLS = [
         "name": "get_subscription_stats",
         "description": (
             "Get statistics about subscriptions in the system, "
-            "including total, active, pending and canceled subscriptions."
+            "including total, active, pending and canceled subscriptions. "
+            "Optionally filter by username or email."
         ),
         "parameters": {
             "type": "OBJECT",
@@ -13,11 +14,18 @@ TOOLS = [
                     "description": "Filter subscriptions by status.",
                     "enum": ["active", "pending", "canceled", "expired", "all"],
                 },
+                "user": {
+                    "type": "STRING",
+                    "description": (
+                        "Optional username or email to filter subscriptions "
+                        "belonging to a specific user."
+                    ),
+                },
             },
         },
     },
     {
-        "name": "get_users_by_subscription_status",
+        "name": "get_user_stats",
         "description": (
             "Retrieve users filtered by their subscription status. "
             "Use this tool when the user asks which users have an active "
@@ -39,6 +47,12 @@ TOOLS = [
                         "never_subscribed",
                         "all",
                     ],
+                },
+                "user": {
+                    "type": "STRING",
+                    "description": (
+                        "Optional username or email to retrieve a specific user"
+                    ),
                 },
             },
             "required": ["subscription_status"],

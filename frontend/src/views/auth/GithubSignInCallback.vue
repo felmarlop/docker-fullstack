@@ -44,7 +44,7 @@ const route = useRoute()
 
 function showError(error) {
   let msg = error?.message ?? ERROR_MESSAGE
-  if (error && error.details && error.details.non_field_errors.length) {
+  if (error && error.details && error.details.non_field_errors?.length) {
     msg = error.details.non_field_errors[0]
   }
   ui.showError(msg)

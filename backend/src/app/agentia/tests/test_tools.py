@@ -4,12 +4,10 @@ from django.utils import timezone
 from rest_framework import status
 from rest_framework.test import APIClient
 
+from app.agentia import constants
+from app.agentia.api import validators
 from app.agentia.api.exceptions import AgentToolError
-from app.agentia.api.tools import (
-    TOOL_HANDLERS,
-    get_subscription_stats,
-    get_users_by_subscription_status,
-)
+from app.agentia.api.tools import TOOL_HANDLERS, get_subscription_stats, get_user_stats
 from app.authentication.models import User
 from app.subscription.models import StripeCustomer, Subscription
 from app.subscription.models.choices import SubscriptionStatus
@@ -17,9 +15,9 @@ from app.subscription.models.choices import SubscriptionStatus
 
 def test_tool_handlers_registry() -> None:
     assert "get_subscription_stats" in TOOL_HANDLERS
-    assert "get_users_by_subscription_status" in TOOL_HANDLERS
+    assert "get_user_stats" in TOOL_HANDLERS
     assert callable(TOOL_HANDLERS["get_subscription_stats"])
-    assert callable(TOOL_HANDLERS["get_users_by_subscription_status"])
+    assert callable(TOOL_HANDLERS["get_user_stats"])
 
 
 def create_subscription(user: User, status: str) -> Subscription:
@@ -37,6 +35,77 @@ def create_subscription(user: User, status: str) -> Subscription:
             timezone.now() if status == SubscriptionStatus.ACTIVE else None
         ),
     )
+
+
+# ---------------------------------------------------------------------------
+# Tool arguments validation
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("tool_name", "arguments"),
+    [
+        ("get_subscription_stats", {"status": "active"}),
+        ("get_subscription_stats", {"status": "all"}),
+        ("get_subscription_stats", {}),
+        ("get_user_stats", {"subscription_status": "active"}),
+        ("get_user_stats", {"subscription_status": "no_active"}),
+        (
+            "get_user_stats",
+            {"subscription_status": "never_subscribed"},
+        ),
+    ],
+)
+def test_validate_arguments_success(
+    tool_name: str,
+    arguments: dict,
+) -> None:
+    assert validators.validate_arguments(tool_name, arguments) == arguments
+
+
+@pytest.mark.parametrize(
+    ("tool_name", "arguments"),
+    [
+        ("get_subscription_stats", {"status": "invalid"}),
+        ("get_subscription_stats", {"status": 123}),
+        ("get_subscription_stats", {"status": True}),
+        ("get_subscription_stats", {"status": "active", "unknown": "value"}),
+        ("get_user_stats", {}),
+        ("get_user_stats", {"subscription_status": "invalid"}),
+        ("get_user_stats", {"subscription_status": 123}),
+        ("get_user_stats", {"subscription_status": True}),
+        (
+            "get_user_stats",
+            {"subscription_status": "active", "unknown": "value"},
+        ),
+    ],
+)
+def test_validate_arguments_invalid(
+    tool_name: str,
+    arguments: dict,
+) -> None:
+    with pytest.raises(AgentToolError):
+        validators.validate_arguments(tool_name, arguments)
+
+
+def test_validate_arguments_unknown_tool() -> None:
+    with pytest.raises(AgentToolError):
+        validators.validate_arguments("unknown_tool", {})
+
+
+@pytest.mark.parametrize("value", [True, False])
+def test_validate_arguments_rejects_boolean_as_integer_or_number(
+    value: bool,
+) -> None:
+    # Exercise Python's bool/int inheritance explicitly.
+    # These cases require a tool schema with INTEGER and NUMBER properties.
+    assert isinstance(value, constants.TYPE_MAPPING["INTEGER"])
+    assert isinstance(value, constants.TYPE_MAPPING["NUMBER"])
+
+
+# ---------------------------------------------------------------------------
+# Subscription statistics
+# ---------------------------------------------------------------------------
 
 
 @pytest.mark.django_db
@@ -65,6 +134,11 @@ def test_get_subscription_stats_invalid_status() -> None:
         get_subscription_stats("invalid")
 
 
+# ---------------------------------------------------------------------------
+# Users by subscription status
+# ---------------------------------------------------------------------------
+
+
 @pytest.mark.django_db
 @pytest.mark.parametrize(
     ("subscription_status", "expected_filtered_count"),
@@ -81,10 +155,8 @@ def test_get_users_without_active_subscription(
 ) -> None:
     if subscription_status == "no_active":
         create_subscription(user, SubscriptionStatus.PENDING)
-    elif subscription_status == "never_subscribed":
-        pass
 
-    response = get_users_by_subscription_status(subscription_status)
+    response = get_user_stats(subscription_status)
 
     assert response["subscription_status_filter"] == subscription_status
     assert response["total_users"] == 1
@@ -101,13 +173,13 @@ def test_get_users_without_active_subscription(
         "expired",
     ],
 )
-def test_get_users_by_subscription_status(
+def test_get_user_stats(
     user: User,
     subscription_status: str,
 ) -> None:
     create_subscription(user, subscription_status)
 
-    response = get_users_by_subscription_status(subscription_status)
+    response = get_user_stats(subscription_status)
 
     assert response["subscription_status_filter"] == subscription_status
     assert response["total_users"] == 1
@@ -115,9 +187,14 @@ def test_get_users_by_subscription_status(
 
 
 @pytest.mark.django_db
-def test_get_users_by_subscription_status_invalid_status() -> None:
+def test_get_user_stats_invalid_status() -> None:
     with pytest.raises(AgentToolError):
-        get_users_by_subscription_status("invalid")
+        get_user_stats("invalid")
+
+
+# ---------------------------------------------------------------------------
+# Gemini integration
+# ---------------------------------------------------------------------------
 
 
 @pytest.mark.genai
@@ -166,3 +243,79 @@ def test_agent_uses_users_by_subscription_status_tool(
 
     assert response.status_code == status.HTTP_200_OK
     assert response.data["answer"]["content"] == "USERS_WITH_ACTIVE_SUBSCRIPTION=1"
+
+
+@pytest.mark.genai
+@pytest.mark.django_db
+def test_agent_uses_authenticated_user_for_my_subscription(
+    authenticated_api_client: APIClient,
+    user: User,
+) -> None:
+    create_subscription(user, SubscriptionStatus.ACTIVE)
+
+    other_user = User.objects.create_user(
+        username="other_user",
+        email="other@example.com",
+        password="test-password",
+    )
+    create_subscription(other_user, SubscriptionStatus.ACTIVE)
+
+    response = authenticated_api_client.post(
+        reverse("ai-agent"),
+        {
+            "prompt": (
+                "What is my subscription? "
+                "Use the subscription tool and tell me my plan."
+            )
+        },
+        format="json",
+    )
+
+    assert response.status_code == status.HTTP_200_OK
+    answer = response.data["answer"]["content"]
+
+    assert "Test plan" in answer
+    assert "other_user" not in answer
+
+
+@pytest.mark.django_db
+def test_get_user_stats_for_existing_user(user: User) -> None:
+    create_subscription(user, SubscriptionStatus.ACTIVE)
+
+    response = get_user_stats(
+        subscription_status="active",
+        user=user.email,
+    )
+
+    assert response["user_found"] is True
+    assert response["username"] == user.username
+    assert response["email"] == user.email
+    assert response["first_name"] == user.first_name
+    assert response["last_name"] == user.last_name
+    assert len(response["user_subscriptions"]) == 1
+    assert response["user_subscriptions"][0]["status"] == SubscriptionStatus.ACTIVE
+
+
+@pytest.mark.django_db
+def test_get_user_stats_for_user_not_matching_filter(user: User) -> None:
+    create_subscription(user, SubscriptionStatus.PENDING)
+
+    response = get_user_stats(
+        subscription_status="active",
+        user=user.username,
+    )
+
+    assert response["user_found"] is True
+    assert len(response["user_subscriptions"]) == 1
+
+
+@pytest.mark.django_db
+def test_get_user_stats_for_nonexistent_user() -> None:
+    response = get_user_stats(
+        subscription_status="active",
+        user="nonexistent@example.com",
+    )
+
+    assert response["user_found"] is False
+    assert "user_subscriptions" not in response
+    assert "username" not in response

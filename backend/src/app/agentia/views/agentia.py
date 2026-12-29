@@ -7,7 +7,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from app.agentia.api.api import NO_SUBSCRIPTION_MSG
+from app.agentia import constants
 from app.agentia.serializers import (
     AgentIaAnswerSerializer,
     AgentIaRequestSerializer,
@@ -45,7 +45,7 @@ class AgentIaView(APIView):
             {
                 "prompt": prompt_msg,
                 "answer": answer_msg,
-                "upgrade": answer_msg.content == NO_SUBSCRIPTION_MSG,
+                "upgrade": answer_msg.content == constants.NO_SUBSCRIPTION_MSG,
             }
         )
         return Response(response_serializer.data, status=status.HTTP_200_OK)

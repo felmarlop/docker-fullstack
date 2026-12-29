@@ -59,7 +59,6 @@ FRONTEND_URL = env("FRONTEND_URL", default="")  # pyright: ignore[reportArgument
 
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=[])  # pyright: ignore[reportArgumentType]
 
-
 # Application definition
 
 INSTALLED_APPS = [
