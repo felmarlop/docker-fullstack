@@ -6,7 +6,7 @@ from google import genai
 from google.genai import errors, types
 
 from app.agentia import constants
-from app.agentia.api import validators
+from app.agentia.api import instructions, validators
 from app.agentia.api.exceptions import (
     AgentClientError,
     AgentGeneralError,
@@ -18,25 +18,6 @@ from app.agentia.api.tools import TOOL_HANDLERS
 from app.authentication.models import User
 
 logger = logging.getLogger(__name__)
-
-SYS_INSTRUCTION = f"""
-    - Your name is {settings.AI_AGENT_NAME}, an AI assistant.
-    - The current user information is provided with each request.
-      Do not ask for their username or email if this information is already available.
-
-    OUTPUT FORMAT:
-    - Keep all responses under 2-3 sentences.
-    - Return direct answers.
-
-    WHEN USING TOOLS:
-    - Interpret the returned data accurately.
-    - Do not invent values or information.
-    - Present numerical results clearly.
-    - Explain which filters were applied.
-    - Summarize subscription details clearly.
-    - If a tool returns "user_found": False, explicitly state that the requested user
-      does not exist.
-"""
 
 
 class AgentAPI:
@@ -52,7 +33,7 @@ class AgentAPI:
         )
 
         self.config = types.GenerateContentConfig(
-            system_instruction=SYS_INSTRUCTION,
+            system_instruction=instructions.SYS_INSTRUCTION,
             thinking_config=types.ThinkingConfig(
                 thinking_level=types.ThinkingLevel.MINIMAL,
             ),

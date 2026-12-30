@@ -22,8 +22,20 @@ USER_SUBSCRIPTION_STATUS_MAP = {
 }
 
 
-def retrieve_user(username: str) -> User | None:
-    return User.objects.filter(Q(username=username) | Q(email__iexact=username)).first()
+def retrieve_user_info(username: str) -> dict:
+    user = User.objects.filter(Q(username=username) | Q(email__iexact=username)).first()
+    if user is None:
+        return {"user_found": False}
+
+    user_subscriptions = Subscription.objects.filter(stripe_customer__user=user)
+    return {
+        "user_found": True,
+        "username": user.username,
+        "email": user.email,
+        "first_name": user.first_name,
+        "last_name": user.last_name,
+        "user_subscriptions": list(user_subscriptions.values("name", "plan", "status")),
+    }
 
 
 def get_subscription_stats(
@@ -51,23 +63,7 @@ def get_subscription_stats(
     }
 
     if username:
-        target_user = retrieve_user(username)
-
-        if target_user is None:
-            resp.update({"user_found": False})
-        else:
-            user_subscriptions = subscriptions.filter(stripe_customer__user=target_user)
-
-            resp.update(
-                {
-                    "user_found": True,
-                    "username": target_user.username,
-                    "email": target_user.email,
-                    "user_subscriptions": list(
-                        user_subscriptions.values("name", "plan", "status")
-                    ),
-                }
-            )
+        resp.update(retrieve_user_info(username))
 
     return resp
 
@@ -110,26 +106,7 @@ def get_user_stats(
     }
 
     if username:
-        target_user = retrieve_user(username)
-
-        if target_user is None:
-            resp.update({"user_found": False})
-        else:
-            user_subscriptions = Subscription.objects.filter(
-                stripe_customer__user=target_user
-            )
-            resp.update(
-                {
-                    "user_found": True,
-                    "username": target_user.username,
-                    "email": target_user.email,
-                    "first_name": target_user.first_name,
-                    "last_name": target_user.last_name,
-                    "user_subscriptions": list(
-                        user_subscriptions.values("name", "plan", "status")
-                    ),
-                }
-            )
+        resp.update(retrieve_user_info(username))
 
     return resp
 

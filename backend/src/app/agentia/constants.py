@@ -9,5 +9,3 @@ TYPE_MAPPING = {
     "BOOLEAN": bool,
     "OBJECT": dict,
 }
-
-USER_NOT_FOUND = "not_found"
