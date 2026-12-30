@@ -123,15 +123,16 @@ def test_get_subscription_stats(user: User) -> None:
 
     assert response == {
         "status_filter": "all",
-        "total_subscriptions": len(SubscriptionStatus.values),
-        "filtered_subscriptions": len(SubscriptionStatus.values),
+        "total_subscriptions_in_the_system": len(SubscriptionStatus.values),
+        "filtered_subscriptions_by_status": len(SubscriptionStatus.values),
+        "extended_subscriptions_by_status": [],
     }
 
     for subscription_status in SubscriptionStatus.values:
         response = get_subscription_stats(subscription_status)
 
         assert response["status_filter"] == subscription_status
-        assert response["filtered_subscriptions"] == 1
+        assert response["filtered_subscriptions_by_status"] == 1
 
 
 @pytest.mark.django_db
@@ -165,8 +166,8 @@ def test_get_users_without_active_subscription(
     response = get_user_stats(subscription_status)
 
     assert response["subscription_status_filter"] == subscription_status
-    assert response["total_users"] == 1
-    assert response["filtered_users"] == expected_filtered_count
+    assert response["total_users_in_the_system"] == 1
+    assert response["filtered_users_by_subscription_status"] == expected_filtered_count
 
 
 @pytest.mark.django_db
@@ -188,8 +189,8 @@ def test_get_user_stats(
     response = get_user_stats(subscription_status)
 
     assert response["subscription_status_filter"] == subscription_status
-    assert response["total_users"] == 1
-    assert response["filtered_users"] == 1
+    assert response["total_users_in_the_system"] == 1
+    assert response["filtered_users_by_subscription_status"] == 1
 
 
 @pytest.mark.django_db
@@ -301,8 +302,11 @@ def test_get_user_stats_for_existing_user(user: User) -> None:
     assert response["email"] == user.email
     assert response["first_name"] == user.first_name
     assert response["last_name"] == user.last_name
-    assert len(response["user_subscriptions"]) == 1
-    assert response["user_subscriptions"][0]["status"] == SubscriptionStatus.ACTIVE
+    assert response["user_subscriptions"] == 1
+    assert (
+        response["extended_user_subscriptions"][0]["status"]
+        == SubscriptionStatus.ACTIVE
+    )
 
 
 @pytest.mark.django_db
@@ -315,7 +319,7 @@ def test_get_user_stats_for_user_not_matching_filter(user: User) -> None:
     )
 
     assert response["user_found"] is True
-    assert len(response["user_subscriptions"]) == 1
+    assert response["user_subscriptions"] == 1
 
 
 @pytest.mark.django_db

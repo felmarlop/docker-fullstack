@@ -61,7 +61,7 @@ def validate_arguments(
 
 
 def validate_subscription(user: User) -> bool:
-    if user.has_active_subscription():
+    if user.is_staff or user.has_active_subscription():
         return True
 
     user_messages = conversation.Message.objects.filter(

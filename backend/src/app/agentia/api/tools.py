@@ -27,14 +27,15 @@ def retrieve_user_info(username: str) -> dict:
     if user is None:
         return {"user_found": False}
 
-    user_subscriptions = Subscription.objects.filter(stripe_customer__user=user)
+    qs = Subscription.objects.filter(stripe_customer__user=user)
     return {
         "user_found": True,
         "username": user.username,
         "email": user.email,
         "first_name": user.first_name,
         "last_name": user.last_name,
-        "user_subscriptions": list(user_subscriptions.values("name", "plan", "status")),
+        "user_subscriptions": qs.count(),
+        "extended_user_subscriptions": list(qs.values("name", "plan", "status")),
     }
 
 
@@ -51,15 +52,21 @@ def get_subscription_stats(
 
     total_subscriptions = subscriptions.count()
     filtered_subscriptions = total_subscriptions
+    extended_subscription_data = []
     if status != "all":
-        filtered_subscriptions = subscriptions.filter(
-            status=SUBSCRIPTION_STATUS_MAP[status]
-        ).count()
+        qs = subscriptions.filter(status=SUBSCRIPTION_STATUS_MAP[status])
+        filtered_subscriptions = qs.count()
+        extended_subscription_data = (
+            list(
+                qs.values("name", "plan", "status", "stripe_customer__user__username")
+            ),
+        )
 
     resp = {
+        "total_subscriptions_in_the_system": total_subscriptions,
         "status_filter": status,
-        "total_subscriptions": total_subscriptions,
-        "filtered_subscriptions": filtered_subscriptions,
+        "filtered_subscriptions_by_status": filtered_subscriptions,
+        "extended_subscriptions_by_status": extended_subscription_data,
     }
 
     if username:
@@ -100,9 +107,9 @@ def get_user_stats(
         )
 
     resp = {
+        "total_users_in_the_system": users.count(),
         "subscription_status_filter": subscription_status,
-        "total_users": users.count(),
-        "filtered_users": filtered_users.count(),
+        "filtered_users_by_subscription_status": filtered_users.count(),
     }
 
     if username:

@@ -12,10 +12,14 @@ class MessageInline(admin.TabularInline):
 
 @admin.register(Conversation)
 class ConversationAdmin(admin.ModelAdmin):
-    list_display = ("id", "user", "name", "created_at")
+    list_display = ("id", "user", "name", "messages", "created_at")
     search_fields = ("user__email", "name")
     ordering = ("-created_at",)
     inlines = (MessageInline,)
+
+    @admin.display(description="Messages")
+    def messages(self, obj: Conversation) -> int:
+        return obj.messages.count()  # type: ignore
 
 
 @admin.register(Message)

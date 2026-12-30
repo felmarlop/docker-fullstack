@@ -61,8 +61,8 @@ class AgentAPI:
 
     def _build_context(self, user: User) -> str:
         return f"""
-            Current user: username={user.username}, email={user.email},
-            active_subscription={user.has_active_subscription()}.
+            Current user: username={user.username}, name={user.first_name or ""},
+            email={user.email}, active_subscription={user.has_active_subscription()}.
             \nToday's date is: {datetime.now().strftime("%A, %B %d, %Y")}
         """
 
