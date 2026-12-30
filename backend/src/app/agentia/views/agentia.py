@@ -45,7 +45,7 @@ class AgentIaView(APIView):
             {
                 "prompt": prompt_msg,
                 "answer": answer_msg,
-                "upgrade": answer_msg.content == constants.NO_SUBSCRIPTION_MSG,
+                "upgrade": answer_msg.content == constants.DAILY_MESSAGE_LIMIT_REACHED,
             }
         )
         return Response(response_serializer.data, status=status.HTTP_200_OK)

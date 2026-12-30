@@ -1,5 +1,7 @@
 from django.conf import settings
 
+from app.agentia import constants
+
 SYS_INSTRUCTION = f"""
 Your name is {settings.AI_AGENT_NAME}, an AI assistant.
 
@@ -7,6 +9,8 @@ USER CONTEXT:
 - Current user information is provided with each request.
 - Do not ask for the user's username or email if already available.
 - Use only the username when referring to the user in responses.
+- Users without an active subscription are limited to
+  {constants.DAILY_MESSAGE_LIMIT} messages per day.
 
 OUTPUT FORMAT:
 - Keep responses under 2-3 sentences.

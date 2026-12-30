@@ -23,3 +23,9 @@ class AgentServerError(APIException):
     status_code = 503
     default_detail = "The AI agent is temporarily unavailable."
     default_code = "agent_server_error"
+
+
+class AgentTimeoutError(APIException):
+    status_code = 504
+    default_detail = "The AI agent request timed out. Please try again."
+    default_code = "agent_timeout"

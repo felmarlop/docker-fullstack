@@ -1,8 +1,13 @@
 from typing import Any
 
+from django.utils import timezone
+
 from app.agentia import constants
 from app.agentia.api.exceptions import AgentToolError
 from app.agentia.api.registry import TOOLS
+from app.agentia.models import conversation
+from app.agentia.models.choices import MessageRole
+from app.authentication.models import User
 
 
 def validate_arguments(
@@ -53,3 +58,15 @@ def validate_arguments(
             raise AgentToolError(f"Invalid value for {tool_name}.{name}: {value}.")
 
     return arguments
+
+
+def validate_subscription(user: User) -> bool:
+    if user.has_active_subscription():
+        return True
+
+    user_messages = conversation.Message.objects.filter(
+        conversation__user=user,
+        role=MessageRole.USER,
+        created_at__date=timezone.localdate(),
+    )
+    return user_messages.count() <= constants.DAILY_MESSAGE_LIMIT

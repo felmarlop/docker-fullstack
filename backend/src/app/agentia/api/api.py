@@ -1,6 +1,7 @@
 import logging
 from datetime import datetime
 
+import httpx
 from django.conf import settings
 from google import genai
 from google.genai import errors, types
@@ -11,6 +12,7 @@ from app.agentia.api.exceptions import (
     AgentClientError,
     AgentGeneralError,
     AgentServerError,
+    AgentTimeoutError,
     AgentToolError,
 )
 from app.agentia.api.registry import TOOLS
@@ -57,16 +59,23 @@ class AgentAPI:
     def __str__(self) -> str:
         return f"AgentAPI(LLM={constants.GEMINI_MODEL})"
 
+    def _build_context(self, user: User) -> str:
+        return f"""
+            Current user: username={user.username}, email={user.email},
+            active_subscription={user.has_active_subscription()}.
+            \nToday's date is: {datetime.now().strftime("%A, %B %d, %Y")}
+        """
+
     def _handle_function_calls(
         self, user: User, response: types.GenerateContentResponse
     ) -> str:
         while response.function_calls:
+            if not user.is_staff:
+                return constants.NO_STAFF_MSG
+
             function_responses = []
 
             for function_call in response.function_calls:
-                if not user.has_active_subscription():
-                    return constants.NO_SUBSCRIPTION_MSG
-
                 tool_name = function_call.name
                 if not tool_name:
                     raise AgentToolError("Function call has no name.")
@@ -99,17 +108,19 @@ class AgentAPI:
         return response.text or ""
 
     def send_message(self, user: User, prompt: str) -> str:
+        if not validators.validate_subscription(user):
+            return constants.DAILY_MESSAGE_LIMIT_REACHED
+
         try:
-            context = f"""
-                Current user: username={user.username}, email={user.email}.
-                Today's date is: {datetime.now().strftime("%A, %B %d, %Y")}
-            """
+            context = self._build_context(user)
             response = self.chat.send_message(f"{context}\nRequest: {prompt}")
             text = self._handle_function_calls(user, response)
         except errors.ClientError as exc:
             raise AgentClientError from exc
         except errors.ServerError as exc:
             raise AgentServerError from exc
+        except httpx.TimeoutException as exc:
+            raise AgentTimeoutError from exc
         except errors.APIError as exc:
             raise AgentGeneralError from exc
 

@@ -37,6 +37,12 @@ def create_subscription(user: User, status: str) -> Subscription:
     )
 
 
+def make_staff(user: User) -> User:
+    user.is_staff = True
+    user.save(update_fields=["is_staff"])
+    return user
+
+
 # ---------------------------------------------------------------------------
 # Tool arguments validation
 # ---------------------------------------------------------------------------
@@ -203,6 +209,7 @@ def test_agent_uses_subscription_stats_tool(
     authenticated_api_client: APIClient,
     user: User,
 ) -> None:
+    make_staff(user)
     create_subscription(user, SubscriptionStatus.ACTIVE)
 
     response = authenticated_api_client.post(
@@ -226,6 +233,7 @@ def test_agent_uses_users_by_subscription_status_tool(
     authenticated_api_client: APIClient,
     user: User,
 ) -> None:
+    make_staff(user)
     create_subscription(user, SubscriptionStatus.ACTIVE)
 
     response = authenticated_api_client.post(
@@ -251,6 +259,7 @@ def test_agent_uses_authenticated_user_for_my_subscription(
     authenticated_api_client: APIClient,
     user: User,
 ) -> None:
+    make_staff(user)
     create_subscription(user, SubscriptionStatus.ACTIVE)
 
     other_user = User.objects.create_user(
