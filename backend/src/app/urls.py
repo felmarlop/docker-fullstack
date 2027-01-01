@@ -43,6 +43,7 @@ urlpatterns = [
     path("api/ping/", base.PingView.as_view(), name="ping"),
     path("api/", include("app.agentia.urls")),
     path("api/", include("app.authentication.urls")),
+    path("api/", include("app.commerce.urls")),
     path("api/", include("app.subscription.urls")),
     path("api/", include("app.core.urls")),
 ]

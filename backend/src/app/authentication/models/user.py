@@ -14,6 +14,9 @@ from app.subscription.models.choices import SubscriptionStatus
 
 
 def avatar_upload_to(instance: User, filename: str) -> str:
+    if instance.pk is None:
+        raise ValueError("User must be created before uploading an avatar.")
+
     extension = Path(filename).suffix.lower()
     date = timezone.localdate().strftime("%Y%m%d")
     return f"avatars/user-{instance.pk}-{date}{extension}"

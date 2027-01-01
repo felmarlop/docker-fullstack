@@ -1,0 +1,660 @@
+[
+  {
+    "model": "commerce.brand",
+    "pk": 1,
+    "fields": {
+      "name": "Apple",
+      "description": "Consumer electronics brand.",
+      "image": "",
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.brand",
+    "pk": 2,
+    "fields": {
+      "name": "Samsung",
+      "description": "Consumer electronics brand.",
+      "image": "",
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.brand",
+    "pk": 3,
+    "fields": {
+      "name": "Logitech",
+      "description": "Computer peripherals brand.",
+      "image": "",
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.brand",
+    "pk": 4,
+    "fields": {
+      "name": "Sony",
+      "description": "Consumer electronics brand.",
+      "image": "",
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.brand",
+    "pk": 5,
+    "fields": {
+      "name": "Lenovo",
+      "description": "Computer hardware brand.",
+      "image": "",
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.brand",
+    "pk": 6,
+    "fields": {
+      "name": "ASUS",
+      "description": "Computer hardware brand.",
+      "image": "",
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.brand",
+    "pk": 7,
+    "fields": {
+      "name": "Nintendo",
+      "description": "Video game hardware brand.",
+      "image": "",
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.brand",
+    "pk": 8,
+    "fields": {
+      "name": "Microsoft",
+      "description": "Software and consumer electronics brand.",
+      "image": "",
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.supplier",
+    "pk": 1,
+    "fields": {
+      "name": "Tech Iberia Distribution",
+      "email": "sales@techiberia.example",
+      "phone": "+34 910 123 456",
+      "address": "Calle de Alcal\u00e1 120, Madrid, Spain",
+      "image": "",
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.supplier",
+    "pk": 2,
+    "fields": {
+      "name": "Global Digital Supply",
+      "email": "orders@globaldigital.example",
+      "phone": "+34 930 456 789",
+      "address": "Carrer de la Tecnologia 45, Barcelona, Spain",
+      "image": "",
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.product",
+    "pk": 1,
+    "fields": {
+      "name": "MacBook Air M4 13-inch",
+      "sku": "APL-MBA-M4-13",
+      "description": "Apple laptop with M4 chip, 16GB RAM and 256GB SSD.",
+      "price": "1199.00",
+      "brand": 1,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z",
+      "image": ""
+    }
+  },
+  {
+    "model": "commerce.product",
+    "pk": 2,
+    "fields": {
+      "name": "MacBook Pro M4 14-inch",
+      "sku": "APL-MBP-M4-14",
+      "description": "Professional Apple laptop with M4 chip and 512GB SSD.",
+      "price": "1999.00",
+      "brand": 1,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z",
+      "image": ""
+    }
+  },
+  {
+    "model": "commerce.product",
+    "pk": 3,
+    "fields": {
+      "name": "iPhone 16",
+      "sku": "APL-IP16-128",
+      "description": "Apple smartphone with 128GB storage.",
+      "price": "899.00",
+      "brand": 1,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z",
+      "image": ""
+    }
+  },
+  {
+    "model": "commerce.product",
+    "pk": 4,
+    "fields": {
+      "name": "iPhone 16 Pro",
+      "sku": "APL-IP16P-256",
+      "description": "Apple professional smartphone with 256GB storage.",
+      "price": "1299.00",
+      "brand": 1,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z",
+      "image": ""
+    }
+  },
+  {
+    "model": "commerce.product",
+    "pk": 5,
+    "fields": {
+      "name": "Samsung Galaxy S25",
+      "sku": "SAM-GS25-256",
+      "description": "Samsung flagship smartphone with 256GB storage.",
+      "price": "899.00",
+      "brand": 2,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z",
+      "image": ""
+    }
+  },
+  {
+    "model": "commerce.product",
+    "pk": 6,
+    "fields": {
+      "name": "Samsung Galaxy Tab S10",
+      "sku": "SAM-TABS10-256",
+      "description": "Samsung tablet with 256GB storage.",
+      "price": "999.00",
+      "brand": 2,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z",
+      "image": ""
+    }
+  },
+  {
+    "model": "commerce.product",
+    "pk": 7,
+    "fields": {
+      "name": "Logitech MX Master 3S",
+      "sku": "LOG-MXM3S",
+      "description": "Wireless ergonomic productivity mouse.",
+      "price": "109.00",
+      "brand": 3,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z",
+      "image": ""
+    }
+  },
+  {
+    "model": "commerce.product",
+    "pk": 8,
+    "fields": {
+      "name": "Logitech MX Keys S",
+      "sku": "LOG-MXKEYS-S",
+      "description": "Wireless illuminated mechanical-style keyboard.",
+      "price": "119.00",
+      "brand": 3,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z",
+      "image": ""
+    }
+  },
+  {
+    "model": "commerce.product",
+    "pk": 9,
+    "fields": {
+      "name": "Logitech G Pro X Superlight 2",
+      "sku": "LOG-GPROX-SL2",
+      "description": "Lightweight wireless gaming mouse.",
+      "price": "159.00",
+      "brand": 3,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z",
+      "image": ""
+    }
+  },
+  {
+    "model": "commerce.product",
+    "pk": 10,
+    "fields": {
+      "name": "Sony WH-1000XM5",
+      "sku": "SNY-WH1000XM5",
+      "description": "Wireless noise cancelling headphones.",
+      "price": "299.00",
+      "brand": 4,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z",
+      "image": ""
+    }
+  },
+  {
+    "model": "commerce.product",
+    "pk": 11,
+    "fields": {
+      "name": "Sony PlayStation 5 Slim",
+      "sku": "SNY-PS5-SLIM",
+      "description": "PlayStation 5 Slim gaming console.",
+      "price": "549.00",
+      "brand": 4,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z",
+      "image": ""
+    }
+  },
+  {
+    "model": "commerce.product",
+    "pk": 12,
+    "fields": {
+      "name": "Lenovo ThinkPad T14",
+      "sku": "LEN-TP-T14",
+      "description": "Business laptop with Intel processor and 16GB RAM.",
+      "price": "1399.00",
+      "brand": 5,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z",
+      "image": ""
+    }
+  },
+  {
+    "model": "commerce.product",
+    "pk": 13,
+    "fields": {
+      "name": "Lenovo Legion Pro 5",
+      "sku": "LEN-LEGION-P5",
+      "description": "Gaming laptop with dedicated graphics and 32GB RAM.",
+      "price": "1799.00",
+      "brand": 5,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z",
+      "image": ""
+    }
+  },
+  {
+    "model": "commerce.product",
+    "pk": 14,
+    "fields": {
+      "name": "ASUS ROG Zephyrus G16",
+      "sku": "ASU-ROG-G16",
+      "description": "Premium gaming laptop with OLED display.",
+      "price": "2299.00",
+      "brand": 6,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z",
+      "image": ""
+    }
+  },
+  {
+    "model": "commerce.product",
+    "pk": 15,
+    "fields": {
+      "name": "ASUS ProArt PA278QV",
+      "sku": "ASU-PA278QV",
+      "description": "27-inch professional QHD monitor.",
+      "price": "329.00",
+      "brand": 6,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z",
+      "image": ""
+    }
+  },
+  {
+    "model": "commerce.product",
+    "pk": 16,
+    "fields": {
+      "name": "Nintendo Switch OLED",
+      "sku": "NIN-SW-OLED",
+      "description": "Nintendo Switch OLED gaming console.",
+      "price": "349.00",
+      "brand": 7,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z",
+      "image": ""
+    }
+  },
+  {
+    "model": "commerce.product",
+    "pk": 17,
+    "fields": {
+      "name": "Nintendo Switch 2",
+      "sku": "NIN-SW2",
+      "description": "Nintendo next-generation hybrid gaming console.",
+      "price": "469.00",
+      "brand": 7,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z",
+      "image": ""
+    }
+  },
+  {
+    "model": "commerce.product",
+    "pk": 18,
+    "fields": {
+      "name": "Xbox Series X",
+      "sku": "MS-XBOX-SX",
+      "description": "Microsoft Xbox Series X gaming console.",
+      "price": "549.00",
+      "brand": 8,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z",
+      "image": ""
+    }
+  },
+  {
+    "model": "commerce.product",
+    "pk": 19,
+    "fields": {
+      "name": "Xbox Wireless Controller",
+      "sku": "MS-XBOX-CTRL",
+      "description": "Wireless controller compatible with Xbox and PC.",
+      "price": "64.99",
+      "brand": 8,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z",
+      "image": ""
+    }
+  },
+  {
+    "model": "commerce.product",
+    "pk": 20,
+    "fields": {
+      "name": "Microsoft Surface Laptop 7",
+      "sku": "MS-SURFACE-L7",
+      "description": "Microsoft laptop powered by Snapdragon processor.",
+      "price": "1499.00",
+      "brand": 8,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z",
+      "image": ""
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 1,
+    "fields": {
+      "product": 1,
+      "supplier": 1,
+      "quantity": 15,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 2,
+    "fields": {
+      "product": 2,
+      "supplier": 1,
+      "quantity": 8,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 3,
+    "fields": {
+      "product": 3,
+      "supplier": 1,
+      "quantity": 25,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 4,
+    "fields": {
+      "product": 4,
+      "supplier": 2,
+      "quantity": 12,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 5,
+    "fields": {
+      "product": 5,
+      "supplier": 1,
+      "quantity": 20,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 6,
+    "fields": {
+      "product": 5,
+      "supplier": 2,
+      "quantity": 14,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 7,
+    "fields": {
+      "product": 6,
+      "supplier": 2,
+      "quantity": 9,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 8,
+    "fields": {
+      "product": 7,
+      "supplier": 1,
+      "quantity": 40,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 9,
+    "fields": {
+      "product": 7,
+      "supplier": 2,
+      "quantity": 25,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 10,
+    "fields": {
+      "product": 8,
+      "supplier": 1,
+      "quantity": 30,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 11,
+    "fields": {
+      "product": 9,
+      "supplier": 2,
+      "quantity": 18,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 12,
+    "fields": {
+      "product": 10,
+      "supplier": 1,
+      "quantity": 22,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 13,
+    "fields": {
+      "product": 10,
+      "supplier": 2,
+      "quantity": 16,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 14,
+    "fields": {
+      "product": 11,
+      "supplier": 1,
+      "quantity": 10,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 15,
+    "fields": {
+      "product": 12,
+      "supplier": 2,
+      "quantity": 7,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 16,
+    "fields": {
+      "product": 13,
+      "supplier": 1,
+      "quantity": 6,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 17,
+    "fields": {
+      "product": 14,
+      "supplier": 2,
+      "quantity": 5,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 18,
+    "fields": {
+      "product": 15,
+      "supplier": 1,
+      "quantity": 12,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 19,
+    "fields": {
+      "product": 16,
+      "supplier": 2,
+      "quantity": 20,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 20,
+    "fields": {
+      "product": 17,
+      "supplier": 1,
+      "quantity": 11,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 21,
+    "fields": {
+      "product": 18,
+      "supplier": 2,
+      "quantity": 13,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 22,
+    "fields": {
+      "product": 19,
+      "supplier": 1,
+      "quantity": 35,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 23,
+    "fields": {
+      "product": 19,
+      "supplier": 2,
+      "quantity": 28,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "commerce.stock",
+    "pk": 24,
+    "fields": {
+      "product": 20,
+      "supplier": 1,
+      "quantity": 9,
+      "created_at": "2027-01-01T00:00:00Z",
+      "updated_at": "2027-01-01T00:00:00Z"
+    }
+  }
+]

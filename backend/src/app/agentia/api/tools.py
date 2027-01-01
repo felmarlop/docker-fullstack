@@ -34,6 +34,7 @@ def retrieve_user_info(username: str) -> dict:
         "email": user.email,
         "first_name": user.first_name,
         "last_name": user.last_name,
+        "is_staff": user.is_staff,
         "user_subscriptions": qs.count(),
         "extended_user_subscriptions": list(qs.values("name", "plan", "status")),
     }

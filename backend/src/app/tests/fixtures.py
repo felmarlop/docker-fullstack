@@ -51,6 +51,16 @@ def authenticated_api_client(user: User) -> APIClient:
 
 
 @pytest.fixture
+def staff_api_client(
+    authenticated_api_client: APIClient,
+    user: User,
+) -> APIClient:
+    user.is_staff = True
+    user.save(update_fields=["is_staff"])
+    return authenticated_api_client
+
+
+@pytest.fixture
 def authenticated_api_client_no_password(user_no_password: User) -> APIClient:
     client = APIClient()
     refresh = RefreshToken.for_user(user_no_password)

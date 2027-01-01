@@ -78,6 +78,7 @@ INSTALLED_APPS = [
     # Local
     "app.agentia",
     "app.authentication",
+    "app.commerce",
     "app.core",
     "app.subscription",
 ]
