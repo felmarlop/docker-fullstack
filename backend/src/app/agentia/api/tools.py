@@ -1,11 +1,13 @@
 from typing import Any
 
-from django.db.models import Exists, OuterRef, Q
+from django.db.models import Exists, OuterRef, Q, Sum
 
 from app.agentia.api.exceptions import AgentToolError
 from app.authentication.models import User
+from app.commerce.models import Brand, Product, Stock, Supplier
 from app.subscription.models import Subscription
 from app.subscription.models.choices import SubscriptionStatus
+from app.subscription.views.subscription import STRIPE_PLANS
 
 SUBSCRIPTION_STATUS_MAP = {
     "all": None,
@@ -65,6 +67,7 @@ def get_subscription_stats(
 
     resp = {
         "total_subscriptions_in_the_system": total_subscriptions,
+        "plans": STRIPE_PLANS,
         "status_filter": status,
         "filtered_subscriptions_by_status": filtered_subscriptions,
         "extended_subscriptions_by_status": extended_subscription_data,
@@ -119,7 +122,66 @@ def get_user_stats(
     return resp
 
 
+def get_brand_stats() -> dict[str, Any]:
+    brands = Brand.objects.all()
+    extended_brand_data = []
+    for b in brands:
+        extended_brand_data.append(
+            {
+                "name": b.name,
+                "product_count": b.products.count(),  # type: ignore
+            }
+        )
+
+    return {
+        "total_brands_in_the_system": brands.count(),
+        "extended_brands_data": extended_brand_data,
+    }
+
+
+def get_product_stats() -> dict[str, Any]:
+    products = Product.objects.all()
+    extended_product_data = []
+    for p in products:
+        aggregated_data = Stock.objects.filter(product=p).aggregate(
+            total_count=Sum("quantity")
+        )
+        extended_product_data.append(
+            {
+                "name": p.name,
+                "brand": p.brand.name,
+                "stock": aggregated_data["total_count"] or 0,
+            }
+        )
+
+    return {
+        "total_products_in_the_system": products.count(),
+        "extended_products_data": extended_product_data,
+    }
+
+
+def get_supplier_stats() -> dict[str, Any]:
+    suppliers = Supplier.objects.all()
+    extended_supplier_data = []
+    for supplier in suppliers:
+        aggregated_data = supplier.stocks.aggregate(total_count=Sum("quantity"))  # type: ignore
+        extended_supplier_data.append(
+            {
+                "name": supplier.name,
+                "stock": aggregated_data["total_count"] or 0,
+            }
+        )
+
+    return {
+        "total_suppliers_in_the_system": suppliers.count(),
+        "extended_suppliers_data": extended_supplier_data,
+    }
+
+
 TOOL_HANDLERS = {
     "get_user_stats": get_user_stats,
     "get_subscription_stats": get_subscription_stats,
+    "get_brand_stats": get_brand_stats,
+    "get_supplier_stats": get_supplier_stats,
+    "get_product_stats": get_product_stats,
 }

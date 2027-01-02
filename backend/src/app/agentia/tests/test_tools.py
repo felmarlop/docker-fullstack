@@ -11,6 +11,7 @@ from app.agentia.api.tools import TOOL_HANDLERS, get_subscription_stats, get_use
 from app.authentication.models import User
 from app.subscription.models import StripeCustomer, Subscription
 from app.subscription.models.choices import SubscriptionStatus
+from app.subscription.views.subscription import STRIPE_PLANS
 
 
 def test_tool_handlers_registry() -> None:
@@ -123,6 +124,7 @@ def test_get_subscription_stats(user: User) -> None:
 
     assert response == {
         "status_filter": "all",
+        "plans": STRIPE_PLANS,
         "total_subscriptions_in_the_system": len(SubscriptionStatus.values),
         "filtered_subscriptions_by_status": len(SubscriptionStatus.values),
         "extended_subscriptions_by_status": [],

@@ -15,6 +15,8 @@ USER CONTEXT:
 OUTPUT FORMAT:
 - Keep responses under 2-3 sentences.
 - Provide direct and concise answers.
+- Format the list items in bullet points when applicable.
+- Avoid listing more than 5 items, add "and more" if there are additional items.
 
 WHEN USING TOOLS:
 - Interpret returned data accurately.

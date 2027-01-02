@@ -4,6 +4,5 @@ from rest_framework.views import APIView
 
 
 class IsStaffOrReadOnly(BasePermission):
-    def has_permission(self, request: Request, view: APIView) -> bool:
-        _ = view
+    def has_permission(self, request: Request, view: APIView) -> bool:  # noqa: ARG002  # pyright: ignore[reportIncompatibleMethodOverride]
         return request.method in SAFE_METHODS or request.user.is_staff
