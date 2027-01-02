@@ -12,7 +12,7 @@
       </v-img>
     </v-avatar>
 
-    <UserBadge v-if="showBadge" :badge-size="badgeSize" :badge-icon-size="badgeIconSize" />
+    <UserBadge v-if="showBadge" :badge-size="badgeSize" :badge-icon-size="badgeIconSize" :show-admin="showAdminBadge" />
 
     <!-- Edit Pill Button -->
     <v-menu v-if="showEdit" location="bottom start" offset="6">
@@ -85,6 +85,10 @@ const props = defineProps({
     default: false,
   },
   showBadge: {
+    type: Boolean,
+    default: true,
+  },
+  showAdminBadge: {
     type: Boolean,
     default: true,
   },
@@ -163,6 +167,12 @@ async function handleDeleteAvatar() {
   right: 0px;
   border: 1px solid rgb(var(--v-theme-surface)) !important;
   z-index: 2;
+}
+
+:deep(.subscription-badge.below-admin) {
+  top: var(--badge-top-offset);
+  right: var(--badge-right-offset);
+  z-index: 1;
 }
 
 .avatar-edit-pill {

@@ -9,8 +9,11 @@
           >
             {{ auth.user?.username || '-' }}
           </span>
-          <div v-if="auth.user?.subscription" class="d-flex align-center justify-center ms-6 me-n6 me-md-n16">
-            <UserBadge />
+          <div
+            v-if="auth.user?.subscription && !auth.user.is_staff"
+            class="d-flex align-center justify-center ms-6 me-n6 me-md-n16"
+          >
+            <UserBadge :show-admin="false" />
             <div
               class="text-md-title-large text-title-medium text-medium-emphasis text-uppercase font-weight-bold ms-2 mt-1"
             >

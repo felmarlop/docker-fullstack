@@ -1,6 +1,9 @@
 <template>
+  <v-avatar v-if="isAdmin" :size="badgeSize" class="subscription-badge admin elevation-2">
+    <v-icon icon="mdi-shield-account-outline" :size="badgeIconSize" color="primary" />
+  </v-avatar>
   <v-avatar
-    v-if="subscriptionBadge"
+    v-else-if="subscriptionBadge"
     :size="badgeSize"
     :color="subscriptionBadge?.color"
     class="subscription-badge elevation-2"
@@ -16,7 +19,7 @@ import { useAuthStore } from '@/stores/auth'
 
 const auth = useAuthStore()
 
-defineProps({
+const props = defineProps({
   badgeSize: {
     type: Number,
     default: 35,
@@ -24,6 +27,10 @@ defineProps({
   badgeIconSize: {
     type: Number,
     default: 22,
+  },
+  showAdmin: {
+    type: Boolean,
+    default: true,
   },
 })
 
@@ -33,6 +40,7 @@ const subscriptionBadge = computed(() => {
   }
   return null
 })
+const isAdmin = computed(() => {
+  return props.showAdmin && auth.user?.is_staff
+})
 </script>
-
-<style scoped></style>
